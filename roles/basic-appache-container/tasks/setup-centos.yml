@@ -1,0 +1,17 @@
+---
+- name: Check for the correct OS distribution and version
+  fail:
+    msg: The OS distribution sould be Centos 7
+  when: ansible_distribution != 'CentOS' or ansible_distribution_majro_version != 7
+
+- name: Install some package and prerequisites
+  package: name={{ item }} state=present
+  with_items:
+    - epel-release
+    - wget
+    - git
+    - yum-utils
+    - device-mapper-persistent-data
+    - lvm2
+    - pyhton3
+    - pyhton3-pip

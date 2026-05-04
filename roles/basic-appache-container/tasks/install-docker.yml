@@ -1,0 +1,45 @@
+---
+- name: Add docker repositories
+  yum_repository:
+    name: docker
+    description: docker
+    baseurl: https://download.docker.com/linux/centos/7/x86_64/stable
+    enabled: yes
+- name: Add docker GPG key 
+  rpm_key:
+    key: https://download.docker.com/linux/centos/gpg
+    state: present
+
+- name: Install docker engine
+  package:
+    name:
+      - docker-ce
+      - docker-ce-cli
+      - containerd.io
+    state: present
+
+- name: Install docker compose
+  get_url:
+    url: https://github.com/docker/compose/releases/download/1.29.2/docker-compose
+    dest: /usr/local/bin/docker-compose
+    mode: 0755
+
+- name: Enable and start docker
+  service:
+    name: docker
+    state: started
+    enabled: yes
+
+- name: docker python 
+  pip: 
+    name: docker-py
+    executable: pip3
+
+- name: Start docker
+  service:
+    name: docker
+    enabled: yes
+
+
+
+

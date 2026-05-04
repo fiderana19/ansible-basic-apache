@@ -1,0 +1,15 @@
+---
+- include_tasks: setup-centos.yml
+- include_tasks: install-docker.yml
+- name: Copy website template file 
+  template:
+    src: "{{ file_template }}"
+    dest: "home/{{ system_user }}/index.html"
+- name: Create apache container 
+  docker_container:
+    name: webapp 
+    image: httpd
+    ports:
+      - "{{ webapp_port }}:{{ apache_port }}"
+    volumes:
+      - "home/{{ system_user }}/index.html:usr/local/apache2/htdocs/index.html"
